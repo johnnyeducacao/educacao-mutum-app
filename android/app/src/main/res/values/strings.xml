@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Liga o app ao domínio (precisa bater com public/.well-known/assetlinks.json) -->
+    <string name="assetStatements" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": {\"namespace\": \"web\", \"site\": \"https://app.educacao-mutum.com\"}}]
+    </string>
+</resources>

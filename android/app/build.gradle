@@ -1,0 +1,74 @@
+// Aplicativos Android (Trusted Web Activity) que abrem o app web em tela cheia, com notificações.
+// Duas versões a partir do mesmo projeto:
+//   professor -> "Educação Mutum"  (com.educacaomutum.app)
+//   painel    -> "Painel SME"      (com.educacaomutum.painel)
+
+plugins {
+    id 'com.android.application'
+}
+
+def numeroVersao = (System.getenv('VERSION_CODE') ?: '1') as Integer
+
+android {
+    namespace 'com.educacaomutum.twa'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 21
+        targetSdk 34
+        versionCode numeroVersao
+        versionName "1.0.${numeroVersao}"
+    }
+
+    flavorDimensions 'tipo'
+    productFlavors {
+        professor {
+            dimension 'tipo'
+            applicationId 'com.educacaomutum.app'
+            resValue 'string', 'appName', 'Educação Mutum'
+            resValue 'string', 'launchUrl', 'https://app.educacao-mutum.com/'
+        }
+        painel {
+            dimension 'tipo'
+            applicationId 'com.educacaomutum.painel'
+            resValue 'string', 'appName', 'Painel SME'
+            resValue 'string', 'launchUrl', 'https://app.educacao-mutum.com/painel/'
+        }
+    }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storeType 'pkcs12'
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'educacaomutum'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
