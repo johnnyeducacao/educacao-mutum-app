@@ -1,7 +1,8 @@
-// Aplicativos Android (Trusted Web Activity) que abrem o app web em tela cheia, com notificações.
 // Duas versões a partir do mesmo projeto:
-//   professor -> "Educação Mutum"  (com.educacaomutum.app)
-//   painel    -> "Painel SME"      (com.educacaomutum.painel)
+//   professor -> "Educação Mutum" (com.educacaomutum.app): app nativo que mostra o app web num WebView
+//                e recebe as notificações direto pelo Firebase Cloud Messaging (sem depender do Chrome).
+//   painel    -> "Painel SME" (com.educacaomutum.painel): Trusted Web Activity (abre o painel em tela cheia
+//                pelo Chrome, o que permite o login com Google).
 
 plugins {
     id 'com.android.application'
@@ -11,10 +12,10 @@ def numeroVersao = (System.getenv('VERSION_CODE') ?: '1') as Integer
 
 android {
     namespace 'com.educacaomutum.twa'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
-        minSdk 21
+        minSdk 23
         targetSdk 34
         versionCode numeroVersao
         versionName "1.0.${numeroVersao}"
@@ -70,5 +71,10 @@ android {
 }
 
 dependencies {
-    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    // App do professor: notificações nativas
+    professorImplementation platform('com.google.firebase:firebase-bom:33.7.0')
+    professorImplementation 'com.google.firebase:firebase-messaging'
+
+    // Painel: Trusted Web Activity
+    painelImplementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
 }

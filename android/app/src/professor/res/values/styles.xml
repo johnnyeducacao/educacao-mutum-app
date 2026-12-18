@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TemaApp" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/corPrimaria</item>
+        <item name="android:navigationBarColor">@color/corFundo</item>
+        <item name="android:windowBackground">@color/corFundo</item>
+        <item name="android:colorPrimary">@color/corPrimaria</item>
+        <item name="android:colorAccent">@color/corPrimaria</item>
+    </style>
+</resources>
