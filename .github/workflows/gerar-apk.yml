@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'app-alunos.zip'
       - '.github/workflows/gerar-apk.yml'
 
 jobs:
@@ -12,6 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      # Os arquivos do app dos alunos vêm em um único pacote, mais fácil de enviar pelo site do GitHub.
+      - name: Abrir o pacote do app dos alunos
+        run: unzip -oq app-alunos.zip
 
       - uses: actions/setup-java@v5
         with:
@@ -38,13 +43,14 @@ jobs:
           VERSION_CODE: ${{ github.run_number }}
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          gradle assembleProfessorRelease assemblePainelRelease --no-daemon --stacktrace
+          gradle assembleProfessorRelease assemblePainelRelease assembleAlunoRelease --no-daemon --stacktrace
 
       - name: Organizar arquivos
         run: |
           mkdir saida
           cp android/app/build/outputs/apk/professor/release/*.apk saida/educacao-mutum.apk
           cp android/app/build/outputs/apk/painel/release/*.apk saida/painel-sme.apk
+          cp android/app/build/outputs/apk/aluno/release/*.apk saida/educa-mutum-alunos.apk
           ls -la saida
 
       - uses: actions/upload-artifact@v4
